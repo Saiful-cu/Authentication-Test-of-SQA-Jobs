@@ -8,7 +8,7 @@ public class Hooks {
     @Before
     public static void setUp() {
         DriverManager.getDriver();
-        DriverManager.driver.get("https://labsqajobs.qaharbor.com/find-jobs/");
+        DriverManager.driver.get("https://labsqajobs.qaharbor.com/candidate-registration/");
     }
 
     @After

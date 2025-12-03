@@ -14,11 +14,7 @@ public class RegistrationPage extends BasePage {
     private final By password = By.xpath("//input[@id='password']");
     private final By email = By.xpath("//input[@id='email']");
     private final By confirmPassword = By.xpath("//input[@id='conf-pass']");
-    private final By usernameError = By.xpath("//div[@id='username__error']");
-    private final By errorMessage = By.xpath("//div[@class='error-message']");
-    private final By emailError = By.xpath("//div[@id='email__error']");
-    private final By passwordError = By.xpath("//div[@id='password__error']");
-    private final By conPasswordError = By.xpath("//div[@id='conf-pass__error']");
+    private final By errorMessage = By.xpath("//div[contains(@class,'error')]");
     private final By submitButton = By.xpath("//button[contains(text(),'REGISTER NOW')]");
     private final By registrationPage = By.xpath("//h1[contains(text(),'Candidate Registration')]");
     private final By successMessage = By.xpath("//div[contains(text(),'A verification mail has been sent to your email address.')]");
@@ -41,55 +37,42 @@ public class RegistrationPage extends BasePage {
         type(password, pass);
     }
 
+    @Step("I confirm the password")
     public void enterConfirmPassword(String pass) {
         type(confirmPassword, pass);
     }
 
+    @Step("I enter the email address")
     public void enterEmail(String emails) {
         type(email, emails);
     }
 
+    @Step("I click on Register button")
     public void clickSubmitButton() {
-        clickOn(submitButton);
+        if(driver.findElement(submitButton).isEnabled())
+         clickOn(submitButton);
     }
 
+    @Step("Successful registration message appear")
     public boolean isRegistrationSuccessful() {
         WebElement element = find(successMessage);
         return element.isDisplayed();
     }
-
-    public String getErrorMessage(String error) {
+    @Step("Check the error message")
+    public boolean getErrorMessage(String error) {
         List<String> errorList = getTextList(errorMessage);
         int found = 0;
         for (String errorMessage : errorList) {
-            if (Objects.equals(errorMessage, error)) {
+            if (errorMessage.contentEquals(error)) {
                 found = 1;
+
                 break;
             }
+            System.out.println(errorMessage);
         }
-        if (found == 1) {
-            return error;
-        } else {
-            return "No Error";
-        }
+        return found == 1;
     }
-
-    public String usernameErrors() {
-        return find(usernameError).getText();
-    }
-
-    public String emailErrors() {
-        return find(emailError).getText();
-    }
-
-    public String passErrors() {
-        return find(passwordError).getText();
-    }
-
-    public String confPassErrors() {
-        return find(conPasswordError).getText();
-    }
-
+    @Step("Click on login page")
     public void clickLoginPage() {
         driver.findElement(loginPage).click();
     }

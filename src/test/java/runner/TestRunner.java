@@ -8,7 +8,7 @@ import org.testng.annotations.DataProvider;
         plugin = {"pretty"},
         monochrome = true,
         glue = {"stepsdefinitions", "hooks"},
-        features = {"src/test/java/features/login.feature"}
+        features = {"src/test/java/features/candidateRegistration.feature"}
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
 

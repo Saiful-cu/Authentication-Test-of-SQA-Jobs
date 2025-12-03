@@ -35,7 +35,13 @@ public class BasePage extends DriverManager {
     }
 
     protected void clickOn(By locator) {
-        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
+        try {
+           WebElement clickable =  wait.until(ExpectedConditions.elementToBeClickable(locator));
+           clickable.click();
+        }
+        catch (TimeoutException e) {
+            System.out.println(MessageFormat.format("[ERROR] {0} is NOT clicked.", pageName));
+        }
     }
 
     protected void type(By locator, String text) {

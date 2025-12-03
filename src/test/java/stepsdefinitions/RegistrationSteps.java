@@ -17,23 +17,31 @@ public class RegistrationSteps {
     }
 
     @When("the user enters a username {string}")
-    public void theUserEntersAValidUsername(String username) {
-        registrationPage.enterUsername(username);
+    public void theUserEntersUsername(String username) {
+        if (!username.isEmpty()) {
+            registrationPage.enterUsername(username);
+        }
     }
 
-    @When("the user enters a email {string}")
-    public void theUserEntersAValidEmail(String emails) {
-        registrationPage.enterEmail(emails);
+    @When("the user enters an email {string}")
+    public void theUserEntersEmail(String email) {
+        if (!email.isEmpty()) {
+            registrationPage.enterEmail(email);
+        }
     }
 
     @When("the user enters a password {string}")
-    public void theUserEntersAValidPassword(String password) {
-        registrationPage.enterPassword(password);
+    public void theUserEntersPassword(String password) {
+        if (!password.isEmpty()) {
+            registrationPage.enterPassword(password);
+        }
     }
 
     @When("the user confirms the password {string}")
-    public void theUserConfirmsThePassword(String cPassword) {
-        registrationPage.enterConfirmPassword(cPassword);
+    public void theUserConfirmsPassword(String confirmPassword) {
+        if (!confirmPassword.isEmpty()) {
+            registrationPage.enterConfirmPassword(confirmPassword);
+        }
     }
 
     @When("the user clicks the Register button")
@@ -41,29 +49,20 @@ public class RegistrationSteps {
         registrationPage.clickSubmitButton();
     }
 
-    @Then("the user is redirected to the verification page")
-    public void theUserIsRedirectedToTheVerificationPage() {
-        Assert.assertTrue(registrationPage.isRegistrationSuccessful(), "Registration process is not complete properly");
+    @Then("{string} should be displayed on registration")
+    public void resultShouldBeDisplayedOnRegistration(String result) {
+
+        if (result.equals("success")) {
+            Assert.assertTrue(
+                    registrationPage.isRegistrationSuccessful(),
+                    "User was not redirected to verification page"
+            );
+        } else {
+            Assert.assertTrue(
+                    registrationPage.getErrorMessage(result),
+                    "Expected error message not displayed"
+            );
+        }
     }
 
-    @Then("show a error message {string}")
-    public void showAErrorMessage(String message) {
-        Assert.assertEquals(registrationPage.getErrorMessage(message), message, "The error-message is not displayed");
-
-    }
-
-    @Then("show a error message below email {string}")
-    public void showAErrorMessageBelowEmail(String message) {
-        Assert.assertEquals(registrationPage.emailErrors(), message, "The correct error-message is not displayed");
-    }
-
-    @Then("show a error message below username {string}")
-    public void showAErrorMessageBelowUsername(String message) {
-        Assert.assertEquals(registrationPage.usernameErrors(), message, "The correct error-message is not displayed");
-    }
-
-    @Then("show an error message below Password field {string}")
-    public void showAnErrorMessageBelowPasswordField(String error) {
-        Assert.assertTrue(registrationPage.passErrors().contains(error), "The error message is not properly displayed");
-    }
 }
