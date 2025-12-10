@@ -72,7 +72,7 @@ public class RegistrationPage extends BasePage {
         }
         return found == 1;
     }
-    @Step("Click on login page  ")
+    @Step("Click    on   login   page  ")
     public void clickLoginPage() {
         driver.findElement(loginPage).click();
     }
